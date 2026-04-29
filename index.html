@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Poland Retro Tour</title>
+    <style>
+        :root {
+            --bg-base: #e8dfc8;
+            --primary-text: #4a4133;
+            --highlight: #b22234;
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --nav-height: 140px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--bg-base);
+            font-family: 'Times New Roman', 'Noto Serif TC', serif;
+            color: var(--primary-text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── HOME SCREEN ── */
+        #home-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            min-height: 100vh;
+            padding-bottom: var(--nav-height);
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(ellipse at 50% 40%, rgba(210,195,155,0.5) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(180,160,110,0.2) 0%, transparent 50%);
+        }
+
+        .home-image-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 520px;
+            padding: 20px 16px 0;
+        }
+
+        .home-image-wrap img {
+            width: 82%;
+            max-width: 360px;
+            object-fit: contain;
+            filter: drop-shadow(0 12px 32px rgba(0,0,0,0.28));
+            display: block;
+        }
+
+        /* ── BOTTOM NAV ── */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 200;
+            background: rgba(218, 207, 182, 0.97);
+            border-top: 2px solid rgba(140,120,80,0.45);
+            backdrop-filter: blur(6px);
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            width: 100%;
+            max-width: 520px;
+            padding: 0 4px;
+            height: 100%;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary-text);
+            flex: 1;
+            border-radius: 10px;
+            padding: 6px 2px 4px;
+            transition: background 0.2s;
+            border: none;
+            background: transparent;
+            height: 100%;
+        }
+
+        .nav-item:hover { background: rgba(140,120,80,0.15); }
+        .nav-item.active { background: rgba(100,85,55,0.15); }
+
+        .nav-icon {
+            width: 88px;
+            height: 88px;
+            object-fit: contain;
+            display: block;
+            flex-shrink: 0;
+        }
+
+        .nav-label {
+            font-size: 11px;
+            margin-top: 2px;
+            font-family: 'Times New Roman', serif;
+            letter-spacing: 0.03em;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .nav-sub {
+            font-size: 9px;
+            opacity: 0.6;
+            letter-spacing: 0.02em;
+            display: block;
+        }
+
+        /* ── CONTENT VIEW ── */
+        #content-screen {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-bottom: var(--nav-height);
+        }
+
+        #content-screen.visible {
+            display: flex;
+        }
+
+        .content-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(220, 210, 185, 0.97);
+            border-bottom: 2px solid rgba(140,120,80,0.5);
+            padding: 10px 16px 8px;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .back-btn {
+            background: none;
+            border: 1px solid rgba(140,120,80,0.5);
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-family: 'Times New Roman', serif;
+            font-size: 13px;
+            cursor: pointer;
+            color: var(--primary-text);
+        }
+
+        .content-header h2 {
+            font-size: 1.15rem;
+            letter-spacing: 0.06em;
+            border: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        main {
+            width: 100%;
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        .info-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(160,140,100,0.35);
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(80,65,40,0.1), inset 0 1px 0 rgba(255,255,255,0.6);
+        }
+
+        .info-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.05rem;
+            border-bottom: 1px dashed rgba(140,120,80,0.35);
+            padding-bottom: 6px;
+        }
+
+        .info-card p, .info-card li {
+            line-height: 1.75;
+            font-size: 0.93rem;
+        }
+
+        .info-card ul { padding-left: 18px; }
+
+        .maps-btn {
+            display: inline-block;
+            color: var(--highlight);
+            border: 1px solid var(--highlight);
+            padding: 1px 9px;
+            border-radius: 14px;
+            font-size: 10px;
+            font-weight: bold;
+            text-decoration: none;
+            vertical-align: middle;
+            margin-left: 4px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in { animation: fadeIn 0.3s ease; }
+    </style>
+</head>
+<body>
+
+    <!-- HOME SCREEN -->
+    <div id="home-screen">
+        <div class="home-image-wrap">
+            <img src="main-image.png" alt="Poland Church Tower">
+        </div>
+    </div>
+
+    <!-- CONTENT SCREEN -->
+    <div id="content-screen">
+        <div class="content-header">
+            <button class="back-btn" id="back-btn">← 返回</button>
+            <h2 id="content-title"></h2>
+        </div>
+        <main id="content-body"></main>
+    </div>
+
+    <!-- BOTTOM NAV (always fixed) -->
+    <nav class="bottom-nav">
+        <div class="nav-container">
+            <button class="nav-item" data-target="transport">
+                <img src="icons-1.png" class="nav-icon" alt="交通">
+                <span class="nav-label">交通資訊<span class="nav-sub">Transport Information</span></span>
+            </button>
+            <button class="nav-item" data-target="hotel">
+                <img src="icons-2.png" class="nav-icon" alt="住宿">
+                <span class="nav-label">住宿資訊<span class="nav-sub">Hotel Information</span></span>
+            </button>
+            <button class="nav-item" data-target="itinerary">
+                <img src="icons-3.png" class="nav-icon" alt="行程">
+                <span class="nav-label">每日行程<span class="nav-sub">Daily Itinerary</span></span>
+            </button>
+            <button class="nav-item" data-target="notes">
+                <img src="icons-4.png" class="nav-icon" alt="注意">
+                <span class="nav-label">注意事項<span class="nav-sub">Important Notes</span></span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        const sections = {
+            transport: {
+                title: '交通資訊',
+                html: `
+                <div class="info-card">
+                    <h3>✈️ 國際航線（去程）2026/6/13</h3>
+                    <p><strong>第一段：</strong>CI81 | 08:20 TPE（航廈1）➔ 16:30 LHR（航廈3）<br>
+                    <span style="color:red">⚠️ 轉機停留：1小時40分鐘，盡速移動至航廈2</span><br>
+                    <strong>第二段：</strong>LO280 | 18:10 LHR（航廈2）➔ 21:45 WAW（航廈A）</p>
+                </div>
+                <div class="info-card">
+                    <h3>🚆 波蘭境內移動</h3>
+                    <p><strong>6/16</strong> EIP 5300 | 08:40 華沙 ➔ 克拉科夫<br>
+                    <strong>6/19</strong> FR237 | 19:10 克拉科夫（KWK）➔ 格但斯克（GDN）<br>
+                    <strong>6/22</strong> EIP 5306 | 14:55 格但斯克 ➔ 華沙</p>
+                </div>
+                <div class="info-card">
+                    <h3>✈️ 國際航線（回程）2026/6/23</h3>
+                    <p><strong>第一段：</strong>LO223 | 07:15 WAW（航廈A）➔ 08:35 VIE（航廈3）<br>
+                    <strong>第二段：</strong>CI64 | 11:25 VIE（航廈1A）➔ 05:30+1 TPE（航廈1）</p>
+                </div>`
+            },
+            hotel: {
+                title: '住宿資訊',
+                html: `
+                <div class="info-card">
+                    <h3>1. 華沙：4th Floor B&amp;B</h3>
+                    <ul>
+                        <li><strong>住房日期：</strong>2026/6/13 - 2026/6/16</li>
+                        <li><strong>地址：</strong>Smolna 16, 01-519 Warszawa <a href="https://www.google.com/maps/search/?api=1&query=Smolna+16,+01-519+Warszawa" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>Check-in：</strong>15:00 / <strong>Check-out：</strong>11:00</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>2. 克拉科夫：斯派凱公園古典酒店</h3>
+                    <ul>
+                        <li><strong>住房日期：</strong>2026/6/16 - 2026/6/19</li>
+                        <li><strong>地址：</strong>plac Szczepański 2, 31-011 Kraków <a href="https://www.google.com/maps/search/?api=1&query=plac+Szczepański+2,+31-011+Kraków" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>Check-in：</strong>15:00 / <strong>Check-out：</strong>11:00</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>3. 格但斯克：Hotel Wolne Miasto</h3>
+                    <ul>
+                        <li><strong>住房日期：</strong>2026/6/19 - 2026/6/22</li>
+                        <li><strong>地址：</strong>Świętego Ducha 2, 80-834 Gdańsk <a href="https://www.google.com/maps/search/?api=1&query=Świętego+Ducha+2,+80-834+Gdańsk" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>Check-in：</strong>14:00 / <strong>Check-out：</strong>12:00</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>4. 華沙：Air Hotel</h3>
+                    <ul>
+                        <li><strong>住房日期：</strong>2026/6/22 - 2026/6/23</li>
+                        <li><strong>地址：</strong>Aleja Krakowska 42, 02-284 Warszawa <a href="https://www.google.com/maps/search/?api=1&query=Aleja+Krakowska+42,+02-284+Warszawa" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>Check-in：</strong>14:00 / <strong>Check-out：</strong>12:00</li>
+                    </ul>
+                </div>`
+            },
+            itinerary: {
+                title: '每日行程',
+                html: `
+                <div class="info-card">
+                    <h3>DAY 1　2026/6/13 (六)　抵達華沙</h3>
+                    <ul>
+                        <li><strong>❶ 前往民宿：</strong>4th Floor B&amp;B <a href="https://www.google.com/maps/search/?api=1&query=Smolna+16,+01-519+Warszawa" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>地址：</strong>Smolna 16, 01-519 Warszawa</li>
+                        <li><strong>交通：</strong>公車或 Bolt</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>DAY 2　2026/6/14 (日)　華沙南區</h3>
+                    <ul>
+                        <li><strong>❶ 瓦津基宮：</strong>10:00-18:00 | 門票 60PLN <a href="https://www.google.com/maps/search/?api=1&query=Agrykola+1,+00-460+Warszawa" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❷ 聖十字教堂：</strong>06:00-20:00 <a href="https://www.google.com/maps/search/?api=1&query=Krakowskie+Przedmieście+3,+00-047+Warszawa" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❸ 天空花園：</strong>07:00-01:00 <a href="https://www.google.com/maps/search/?api=1&query=Dobra+56/66,+00-312+Warszawa" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>🍽️ 餐飲：</strong>早餐: Green Caffè Nero，午餐: Sirenka，晚餐: GOŚCINIEC</li>
+                        <li><strong>交通：</strong>公車 &amp; 步行</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>DAY 3　2026/6/15 (一)　華沙老城</h3>
+                    <ul>
+                        <li><strong>❶ 猶太博物館：</strong>10:00-18:00 | 45PLN <a href="https://www.google.com/maps/search/?api=1&query=Mordechaja+Anielewicza+6,+00-157+Warszawa" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❷ 華沙甕城：</strong><a href="https://www.google.com/maps/search/?api=1&query=Nowomiejska+15/17,+00-257+Warszawa" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❸ 聖若翰洗者座堂：</strong>06:30-20:00 <a href="https://www.google.com/maps/search/?api=1&query=Świętojańska+8,+00-278+Warszawa" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❹ 皇家城堡：</strong><a href="https://www.google.com/maps/search/?api=1&query=plac+Zamkowy+4,+00-277+Warszawa" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❺ 聖安妮教堂：</strong>07:00-19:00 <a href="https://www.google.com/maps/search/?api=1&query=Krakowskie+Przedmieście+68,+00-322+Warszawa" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>🍽️ 餐飲：</strong>午餐: Spice &amp; You，晚餐: Giovanni Rubino</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>DAY 4　2026/6/16 (二)　前往克拉科夫</h3>
+                    <ul>
+                        <li><strong>交通：</strong>EIP 5300（08:40-11:37）</li>
+                        <li><strong>❷ 地下博物館：</strong>10:00-15:00（週二免費）<a href="https://www.google.com/maps/search/?api=1&query=Rynek+Główny+1,+31-042+Kraków" target="_blank" class="maps-btn">Maps</a></li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>DAY 5　2026/6/17 (三)　鹽礦與城堡</h3>
+                    <ul>
+                        <li><strong>❶ 維利奇卡鹽礦：</strong>08:00-18:00 | 159PLN（導覽10:00）<a href="https://www.google.com/maps/search/?api=1&query=Daniłowicza+10,+32-020+Wieliczka" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❷ 瓦維爾城堡：</strong>09:00-17:00 <a href="https://www.google.com/maps/search/?api=1&query=Wawel+5,+31-001+Kraków" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❸ 聖伯多祿聖保祿堂：</strong>10:00-17:00 <a href="https://www.google.com/maps/search/?api=1&query=Grodzka+52A,+31-044+Kraków" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>🍽️ 餐飲：</strong>午餐: Sztolnia，晚餐: KuKu Taiwanese</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>DAY 6　2026/6/18 (四)　奧斯威辛</h3>
+                    <ul>
+                        <li><strong>❶ 奧斯威辛集中營：</strong>17:00-19:00（10:30導覽）| 150PLN <a href="https://www.google.com/maps/search/?api=1&query=Więźniów+Oświęcimia+55,32-600+Oświęcim" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>晚餐：</strong>Taj Kraków Stare Miasto <a href="https://www.google.com/maps/search/?api=1&query=Szpitalna+9,31-024+Kraków" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>交通：</strong>公車</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>DAY 7　2026/6/19 (五)　猶太區 → 格但斯克</h3>
+                    <ul>
+                        <li><strong>❶ Szeroka：</strong><a href="https://www.google.com/maps/search/?api=1&query=Szeroka,31-052+Kraków" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❷ 舊猶太會堂：</strong>09:00-17:00 <a href="https://www.google.com/maps/search/?api=1&query=Szeroka+24,31-053+Kraków" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❸ 聖母聖體聖殿：</strong>11:30-17:45 <a href="https://www.google.com/maps/search/?api=1&query=Bożego+Ciała+26,31-059+Kraków" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❹ 新廣場：</strong><a href="https://www.google.com/maps/search/?api=1&query=plac+Nowy+4B,31-056+Kraków" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>🍽️ 早午餐：</strong>Charlotte <a href="https://www.google.com/maps/search/?api=1&query=plac+Szczepański+2,31-011+Kraków" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>行程：</strong>16:00出發前往機場搭機</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>DAY 8　2026/6/20 (六)　格但斯克老城</h3>
+                    <ul>
+                        <li><strong>❶ Wojtek 熊像：</strong><a href="https://www.google.com/maps/search/?api=1&query=Tadeusza+Kościuszki+1,81-881+Sopot" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❷ Krzywy Domek：</strong><a href="https://www.google.com/maps/search/?api=1&query=Bohaterów+Monte+Cassino+53,81-767+Sopot" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❸ 金門：</strong>（皇家大道入口）<a href="https://www.google.com/maps/search/?api=1&query=Długa+1,80-827+Gdańsk" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❹ 聖母瑪利亞教堂：</strong>08:00-17:00 | 登塔18PLN <a href="https://www.google.com/maps/search/?api=1&query=Podkramarska+5,80-834+Gdańsk" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>🍽️ 午餐：</strong>Bar Przystań <a href="https://www.google.com/maps/search/?api=1&query=Aleja+Wojska+Polskiego+11,81-769+Sopot" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>🍽️ 晚餐：</strong>Restauracja Kubicki <a href="https://www.google.com/maps/search/?api=1&query=Wartka+5,80-841+Gdańsk" target="_blank" class="maps-btn">Maps</a></li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>DAY 9　2026/6/21 (日)　馬爾堡城堡</h3>
+                    <ul>
+                        <li><strong>❶ 馬爾堡城堡：</strong>09:00-20:00 | 80PLN <a href="https://www.google.com/maps/search/?api=1&query=Starościńska+1,82-200+Malbork" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❷ Forum Gdańsk：</strong>09:00-21:00 <a href="https://www.google.com/maps/search/?api=1&query=Targ+Sienny+7,80-806+Gdańsk" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>🍽️ 午餐：</strong>Ristorante I Pazzi　<strong>🍽️ 晚餐：</strong>Restauracja Pueblo</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>DAY 10　2026/6/22 (一)　返回華沙</h3>
+                    <ul>
+                        <li><strong>❶ 琥珀博物館：</strong>週一免費 <a href="https://www.google.com/maps/search/?api=1&query=Wielkie+Młyny+16,80-849+Gdańsk" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>❷ 琥珀祭壇教堂：</strong>10:00-18:30 <a href="https://www.google.com/maps/search/?api=1&query=Profesorska+17,80-001+Gdańsk" target="_blank" class="maps-btn">Maps</a></li>
+                        <li><strong>交通：</strong>搭乘 EIP 5306（14:55-17:31）</li>
+                        <li><strong>晚餐：</strong>Okęcie Park <a href="https://www.google.com/maps/search/?api=1&query=Aleja+Krakowska+61,02-183+Warszawa" target="_blank" class="maps-btn">Maps</a></li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>DAY 11　2026/6/23 (二)　返家</h3>
+                    <ul>
+                        <li><strong>行程：</strong>搭乘飯店接駁前往機場</li>
+                        <li><strong>餐飲：</strong>早餐: 機場 / 午晚餐: 機上</li>
+                    </ul>
+                </div>
+                <div class="info-card">
+                    <h3>DAY 12　2026/6/24 (三)　抵達</h3>
+                    <ul>
+                        <li><strong>行程：</strong>回到溫暖的家 🏠</li>
+                    </ul>
+                </div>`
+            },
+            notes: {
+                title: '注意事項',
+                html: `
+                <div class="info-card"><h3>🔋 行動電源</h3><p>限帶兩顆（100Wh以下），務必隨身攜帶。</p></div>
+                <div class="info-card"><h3>💱 貨幣</h3><p>使用波蘭茲羅提（PLN），信用卡普遍。</p></div>
+                <div class="info-card"><h3>🌡️ 天氣</h3><p>平均 15-25°C，攜帶薄外套。</p></div>`
+            }
+        };
+
+        const homeScreen = document.getElementById('home-screen');
+        const contentScreen = document.getElementById('content-screen');
+        const contentTitle = document.getElementById('content-title');
+        const contentBody = document.getElementById('content-body');
+        const backBtn = document.getElementById('back-btn');
+
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const target = item.dataset.target;
+                const sec = sections[target];
+
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+
+                contentTitle.textContent = sec.title;
+                contentBody.innerHTML = sec.html;
+                contentBody.classList.remove('fade-in');
+                void contentBody.offsetWidth;
+                contentBody.classList.add('fade-in');
+
+                homeScreen.style.display = 'none';
+                contentScreen.classList.add('visible');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            });
+        });
+
+        backBtn.addEventListener('click', () => {
+            contentScreen.classList.remove('visible');
+            homeScreen.style.display = 'flex';
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            window.scrollTo({ top: 0, behavior: 'instant' });
+        });
+    </script>
+</body>
+</html>
